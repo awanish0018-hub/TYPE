@@ -1,0 +1,812 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18392b">
+<title>TYPE | The Art of Speed</title>
+
+<style>
+:root {
+  --cream:#f3ead7;
+  --paper:#e9ddc3;
+  --green:#18392b;
+  --gold:#b08d57;
+  --burgundy:#783e43;
+  --ink:#24362b;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Georgia,serif;
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+
+header{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--gold);
+}
+
+.logo{
+  font-size:35px;
+  font-weight:bold;
+  letter-spacing:7px;
+  color:var(--green);
+}
+
+.subtitle{
+  color:#82643b;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.edition{
+  text-align:right;
+  font-size:10px;
+  letter-spacing:2px;
+  line-height:1.8;
+  color:#82643b;
+}
+
+main{
+  width:94%;
+  max-width:850px;
+  margin:35px auto;
+}
+
+.screen{display:none}
+.screen.active{display:block}
+
+.panel{
+  padding:30px;
+  background:#fffaf055;
+  border:1px solid var(--gold);
+  box-shadow:0 10px 30px #00000010;
+}
+
+.eyebrow{
+  text-align:center;
+  color:#82643b;
+  font-size:11px;
+  letter-spacing:4px;
+}
+
+h1{
+  text-align:center;
+  font-size:65px;
+  letter-spacing:8px;
+  color:var(--green);
+  margin:15px 0;
+}
+
+.line{
+  height:2px;
+  width:70px;
+  background:var(--gold);
+  margin:20px auto;
+}
+
+.description{
+  text-align:center;
+  color:#786e5c;
+  line-height:1.8;
+}
+
+.setting-title{
+  text-align:center;
+  margin:30px 0 15px;
+  color:var(--green);
+}
+
+.time-options{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.time-btn{
+  padding:13px 16px;
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--green);
+  border-radius:3px;
+}
+
+.time-btn.active{
+  background:var(--green);
+  color:var(--cream);
+}
+
+.time-btn.master-btn{
+  background:#e7d2a8;
+  color:#65451d;
+  font-weight:bold;
+}
+
+.time-btn.master-btn.active{
+  background:var(--burgundy);
+  color:white;
+}
+
+.gold-btn{
+  display:block;
+  width:min(300px,100%);
+  margin:25px auto 0;
+  padding:15px;
+  color:var(--cream);
+  background:var(--green);
+  border:1px solid var(--gold);
+  letter-spacing:2px;
+  border-radius:3px;
+}
+
+.gold-btn:active,.fire-btn:active{
+  transform:scale(.97);
+}
+
+.note{
+  text-align:center;
+  font-size:11px;
+  color:#82643b;
+  margin-top:20px;
+}
+
+/* GAME */
+
+.game-top{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:15px;
+}
+
+.game-stat{
+  background:var(--green);
+  color:var(--cream);
+  text-align:center;
+  padding:13px 5px;
+  border:1px solid var(--gold);
+}
+
+.game-stat small{
+  display:block;
+  color:#dfc99e;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:6px;
+}
+
+.game-stat strong{font-size:24px}
+
+.game-area{
+  height:370px;
+  overflow:hidden;
+  position:relative;
+  border:2px solid var(--gold);
+  background-color:#e9dfca;
+  background-image:
+    linear-gradient(#18392b12 1px,transparent 1px),
+    linear-gradient(90deg,#18392b12 1px,transparent 1px);
+  background-size:35px 35px;
+}
+
+.game-label{
+  position:absolute;
+  top:10px;
+  left:12px;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#9c8968;
+  pointer-events:none;
+}
+
+.word{
+  position:absolute;
+  top:-35px;
+  padding:5px 9px;
+  background:var(--green);
+  color:var(--cream);
+  border:1px solid var(--gold);
+  font-weight:bold;
+  font-size:15px;
+  white-space:nowrap;
+  pointer-events:none;
+}
+
+.plane{
+  position:absolute;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:35px;
+  transition:left .2s;
+}
+
+.bullet{
+  position:absolute;
+  width:4px;
+  height:18px;
+  background:var(--burgundy);
+  border-radius:5px;
+  animation:shoot .3s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes shoot{
+  to{transform:translateY(-100px);opacity:0}
+}
+
+.game-controls{
+  display:flex;
+  gap:8px;
+  margin-top:15px;
+}
+
+.game-input{
+  flex:1;
+  min-width:0;
+  padding:14px;
+  background:#fffaf0;
+  border:1px solid var(--gold);
+  outline:none;
+  color:var(--green);
+  font-size:16px;
+}
+
+.fire-btn{
+  background:var(--burgundy);
+  color:white;
+  border:1px solid var(--gold);
+  padding:0 22px;
+  letter-spacing:2px;
+}
+
+.hint{
+  text-align:center;
+  color:#82643b;
+  font-size:12px;
+  margin-top:12px;
+}
+
+/* RESULTS */
+
+.result-title{
+  text-align:center;
+  color:var(--green);
+  font-size:35px;
+}
+
+.result-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin:25px 0;
+}
+
+.result-item{
+  background:var(--paper);
+  border:1px solid #b08d5770;
+  padding:20px 5px;
+  text-align:center;
+}
+
+.result-item small{
+  display:block;
+  color:#82643b;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.result-item strong{
+  display:block;
+  color:var(--green);
+  font-size:28px;
+  margin-top:8px;
+}
+
+footer{
+  text-align:center;
+  padding:25px 10px;
+  border-top:1px solid #b08d5760;
+  color:#82643b;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+@media(max-width:500px){
+  .panel{padding:20px 12px}
+  h1{font-size:52px}
+  .game-area{height:340px}
+  .time-btn{padding:12px 13px;font-size:12px}
+  .game-controls{flex-wrap:wrap}
+  .game-input{flex-basis:100%}
+  .fire-btn{padding:13px;flex:1}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">TYPE</div>
+    <div class="subtitle">THE ART OF SPEED</div>
+  </div>
+  <div class="edition">
+    CLASSIC EDITION<br>EST. 2026
+  </div>
+</header>
+
+<main>
+
+<!-- HOME SCREEN -->
+<section class="screen active" id="home">
+
+<div class="panel">
+  <div class="eyebrow">A TYPING CHALLENGE</div>
+
+  <h1>TYPE</h1>
+  <div class="line"></div>
+
+  <p class="description">
+    Take command of your fighter jet.<br>
+    Type falling words and protect your territory.
+  </p>
+
+  <div class="setting-title">SELECT YOUR MODE</div>
+
+  <div class="time-options">
+    <button type="button" class="time-btn active" data-mode="30">30 SEC</button>
+    <button type="button" class="time-btn" data-mode="60">60 SEC</button>
+    <button type="button" class="time-btn" data-mode="120">120 SEC</button>
+    <button type="button" class="time-btn master-btn" data-mode="master">MASTER ★</button>
+  </div>
+
+  <button type="button" class="gold-btn" id="start">
+    START GAME →
+  </button>
+
+  <div class="note">TYPE THE WORD · FIRE THE JET · SCORE POINTS</div>
+</div>
+
+</section>
+
+<!-- GAME SCREEN -->
+<section class="screen" id="game">
+
+  <div class="game-top">
+    <div class="game-stat">
+      <small>SCORE</small>
+      <strong id="score">0</strong>
+    </div>
+
+    <div class="game-stat">
+      <small>TIME LEFT</small>
+      <strong id="timer">30</strong>
+    </div>
+
+    <div class="game-stat">
+      <small>DESTROYED</small>
+      <strong id="destroyed">0</strong>
+    </div>
+  </div>
+
+  <div class="game-area" id="arena">
+    <div class="game-label">TYPE · DEFENCE COMMAND</div>
+    <div class="plane" id="plane">✈</div>
+  </div>
+
+  <div class="game-controls">
+    <input
+      id="wordInput"
+      class="game-input"
+      type="text"
+      placeholder="Type a falling word..."
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+    >
+    <button type="button" class="fire-btn" id="fire">FIRE ↗</button>
+  </div>
+
+  <div class="hint">Type the exact word and press ENTER or FIRE.</div>
+
+  <button type="button" class="gold-btn" id="end">END GAME</button>
+
+</section>
+
+<!-- RESULT SCREEN -->
+<section class="screen" id="result">
+
+<div class="panel">
+
+  <div class="eyebrow">MISSION COMPLETED</div>
+  <h2 class="result-title">YOUR RESULTS</h2>
+  <div class="line"></div>
+
+  <div class="result-grid">
+
+    <div class="result-item">
+      <small>TOTAL SCORE</small>
+      <strong id="finalScore">0</strong>
+    </div>
+
+    <div class="result-item">
+      <small>DESTROYED</small>
+      <strong id="finalDestroyed">0</strong>
+    </div>
+
+    <div class="result-item">
+      <small>ACCURACY</small>
+      <strong id="finalAccuracy">0%</strong>
+    </div>
+
+    <div class="result-item">
+      <small>WORDS MISSED</small>
+      <strong id="finalMissed">0</strong>
+    </div>
+
+  </div>
+
+  <p class="description" id="message">Well played, commander.</p>
+
+  <button type="button" class="gold-btn" id="again">PLAY AGAIN ↗</button>
+  <button type="button" class="gold-btn" id="menu">MAIN MENU</button>
+
+</div>
+</section>
+
+</main>
+
+<footer>PUBLISHED BY AK AWANISH</footer>
+
+<script>
+"use strict";
+
+/* ==========================
+   TYPE GAME ENGINE
+========================== */
+
+const get = id => document.getElementById(id);
+
+const screens = {
+  home: get("home"),
+  game: get("game"),
+  result: get("result")
+};
+
+const arena = get("arena");
+const input = get("wordInput");
+const plane = get("plane");
+
+let mode = "30";
+let duration = 30;
+let master = false;
+
+let running = false;
+let score = 0;
+let destroyed = 0;
+let missed = 0;
+let wrong = 0;
+let timeLeft = 30;
+
+let words = [];
+let nextId = 0;
+let lastFrame = 0;
+let spawnTimer = 0;
+let animation = null;
+let timer = null;
+
+const bank = [
+  "apple","brave","dream","forest","gold",
+  "power","river","ocean","future","planet",
+  "shadow","silver","castle","master","victory",
+  "legend","freedom","courage","ancient","warrior",
+  "journey","wisdom","thunder","eagle","rocket",
+  "fighter","mission","target","energy","speed",
+  "focus","command","success","kingdom","battle",
+  "nature","winter","summer","horizon","diamond",
+  "history","galaxy","empire","storm","phantom",
+  "knight","honour","royal","falcon","tiger"
+];
+
+/* SCREEN CONTROL */
+
+function show(name) {
+  Object.values(screens).forEach(s => s.classList.remove("active"));
+  screens[name].classList.add("active");
+}
+
+/* MODE BUTTONS */
+
+document.querySelectorAll(".time-btn").forEach(button => {
+  button.addEventListener("click", function() {
+
+    if (running) return;
+
+    document.querySelectorAll(".time-btn").forEach(b => {
+      b.classList.remove("active");
+    });
+
+    this.classList.add("active");
+
+    mode = this.dataset.mode;
+    master = mode === "master";
+
+    duration = master ? 120 : Number(mode);
+
+  });
+});
+
+/* STOP GAME */
+
+function stop() {
+  running = false;
+
+  if (animation !== null) {
+    cancelAnimationFrame(animation);
+    animation = null;
+  }
+
+  if (timer !== null) {
+    clearInterval(timer);
+    timer = null;
+  }
+}
+
+/* CLEAR ARENA */
+
+function clearArena() {
+  words.forEach(w => w.el.remove());
+  words = [];
+
+  arena.querySelectorAll(".bullet").forEach(b => b.remove());
+}
+
+/* START GAME */
+
+function startGame() {
+
+  stop();
+  clearArena();
+
+  score = 0;
+  destroyed = 0;
+  missed = 0;
+  wrong = 0;
+
+  timeLeft = duration;
+  nextId = 0;
+  spawnTimer = 0;
+  lastFrame = 0;
+
+  get("score").textContent = "0";
+  get("destroyed").textContent = "0";
+  get("timer").textContent = timeLeft;
+
+  plane.style.left = "50%";
+  input.value = "";
+
+  show("game");
+
+  running = true;
+  input.focus();
+
+  timer = setInterval(() => {
+
+    if (!running) return;
+
+    timeLeft--;
+    get("timer").textContent = timeLeft;
+
+    if (timeLeft <= 0) finishGame();
+
+  }, 1000);
+
+  animation = requestAnimationFrame(gameLoop);
+}
+
+get("start").addEventListener("click", startGame);
+
+/* SPAWN WORD */
+
+function spawnWord() {
+
+  const value = bank[Math.floor(Math.random() * bank.length)];
+
+  const el = document.createElement("div");
+  el.className = "word";
+  el.textContent = value;
+
+  const max = Math.max(10, arena.clientWidth - 110);
+  const x = 10 + Math.random() * (max - 10);
+
+  el.style.left = x + "px";
+  el.style.top = "-35px";
+
+  arena.appendChild(el);
+
+  words.push({
+    id: nextId++,
+    text: value,
+    el: el,
+    x: x,
+    y: -35,
+    speed: master
+      ? 145 + Math.random() * 65
+      : 42 + Math.random() * 23
+  });
+}
+
+/* GAME LOOP */
+
+function gameLoop(timestamp) {
+
+  if (!running) return;
+
+  if (!lastFrame) lastFrame = timestamp;
+
+  const delta = Math.min((timestamp - lastFrame) / 1000, 0.05);
+  lastFrame = timestamp;
+
+  spawnTimer += delta;
+
+  const interval = master ? 0.48 : 1.35;
+  const limit = master ? 12 : 7;
+
+  if (spawnTimer >= interval) {
+    if (words.length < limit) spawnWord();
+    spawnTimer = 0;
+  }
+
+  const height = arena.clientHeight;
+
+  for (let i = words.length - 1; i >= 0; i--) {
+
+    const w = words[i];
+
+    w.y += w.speed * delta;
+    w.el.style.top = w.y + "px";
+
+    if (w.y >= height - 35) {
+      w.el.remove();
+      words.splice(i, 1);
+      missed++;
+    }
+  }
+
+  animation = requestAnimationFrame(gameLoop);
+}
+
+/* FIRE */
+
+function fire() {
+
+  if (!running) return;
+
+  const typed = input.value.trim().toLowerCase();
+
+  if (!typed) return;
+
+  const index = words.findIndex(w => w.text === typed);
+
+  if (index === -1) {
+    wrong++;
+    input.value = "";
+    return;
+  }
+
+  const target = words[index];
+
+  const x = target.x + target.el.offsetWidth / 2;
+
+  plane.style.left = x + "px";
+
+  const bullet = document.createElement("div");
+  bullet.className = "bullet";
+  bullet.style.left = (x - 2) + "px";
+  bullet.style.bottom = "58px";
+
+  arena.appendChild(bullet);
+
+  setTimeout(() => bullet.remove(), 350);
+
+  target.el.remove();
+  words.splice(index, 1);
+
+  destroyed++;
+  score += master ? 20 : 10;
+
+  get("score").textContent = score;
+  get("destroyed").textContent = destroyed;
+
+  input.value = "";
+
+  setTimeout(() => {
+    if (running) plane.style.left = "50%";
+  }, 300);
+}
+
+get("fire").addEventListener("click", fire);
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    fire();
+  }
+});
+
+/* RESULTS */
+
+function finishGame() {
+
+  if (!running) return;
+
+  stop();
+
+  const total = destroyed + missed + wrong;
+  const accuracy = total ? Math.round(destroyed / total * 100) : 0;
+
+  get("finalScore").textContent = score;
+  get("finalDestroyed").textContent = destroyed;
+  get("finalAccuracy").textContent = accuracy + "%";
+  get("finalMissed").textContent = missed;
+
+  let message = "Well played, commander.";
+
+  if (master && score >= 300) {
+    message = "MASTER COMMANDER! Outstanding performance.";
+  } else if (score >= 300) {
+    message = "Excellent mission! You are a true ace pilot.";
+  } else if (score >= 150) {
+    message = "Great performance! Keep improving.";
+  } else if (score > 0) {
+    message = "Good effort. Your next mission awaits.";
+  } else {
+    message = "Every commander starts somewhere. Try again!";
+  }
+
+  get("message").textContent = message;
+
+  clearArena();
+  show("result");
+}
+
+/* END GAME */
+
+get("end").addEventListener("click", finishGame);
+
+/* PLAY AGAIN */
+
+get("again").addEventListener("click", startGame);
+
+/* MAIN MENU */
+
+get("menu").addEventListener("click", () => {
+  stop();
+  clearArena();
+  show("home");
+});
+
+/* INITIAL STATE */
+
+show("home");
+
+</script>
+
+</body>
+</html>
