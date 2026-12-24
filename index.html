@@ -3,810 +3,1004 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#18392b">
-<title>TYPE | The Art of Speed</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TYPE | AK AWANISH & AYAN</title>
 <style>
-:root {
-  --cream:#f3ead7;
-  --paper:#e9ddc3;
-  --green:#18392b;
-  --gold:#b08d57;
-  --burgundy:#783e43;
-  --ink:#24362b;
+:root{
+ --bg:#101b16;--panel:#1b2b22;--panel2:#24382c;
+ --gold:#c9a45c;--cream:#f2e8d2;--muted:#a9b5a9;
+ --green:#63876a;--red:#bd5b50;
 }
-
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  min-height:100vh;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:Georgia,serif;
+ margin:0;background:radial-gradient(circle at top,#263c2d,var(--bg) 65%);
+ color:var(--cream);font-family:Georgia,serif;min-height:100vh;
 }
-
-button,input{font:inherit}
-button{cursor:pointer}
-
+button{font-family:inherit;cursor:pointer}
 header{
-  max-width:1000px;
-  margin:auto;
-  padding:20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid var(--gold);
+ padding:22px 15px;text-align:center;border-bottom:1px solid #9d804c55;
+ background:#101b16cc;
 }
-
-.logo{
-  font-size:35px;
-  font-weight:bold;
-  letter-spacing:7px;
-  color:var(--green);
+.logo{font-size:38px;letter-spacing:9px;color:var(--gold);font-weight:bold}
+.subtitle{font-size:11px;letter-spacing:4px;color:var(--muted);margin-top:5px}
+header button{margin-top:13px}
+button{
+ border:1px solid #a9874d;background:linear-gradient(145deg,#314536,#1c2c22);
+ color:var(--cream);padding:11px 16px;border-radius:8px;font-size:14px;
+ transition:.15s;
 }
-
-.subtitle{
-  color:#82643b;
-  font-size:10px;
-  letter-spacing:3px;
+button:active{transform:scale(.96)}
+button:hover{border-color:#e6c47e}
+button.primary{background:linear-gradient(145deg,#b89551,#806333);color:#152018;font-weight:bold}
+button.danger{border-color:#9f5148}
+button:disabled{opacity:.4;cursor:not-allowed}
+main{max-width:1000px;margin:auto;padding:22px 15px}
+.section-title{text-align:center;color:var(--gold);letter-spacing:3px;margin:15px 0 22px}
+.games{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;
 }
-
-.edition{
-  text-align:right;
-  font-size:10px;
-  letter-spacing:2px;
-  line-height:1.8;
-  color:#82643b;
+.game-card{
+ background:linear-gradient(145deg,var(--panel2),var(--panel));
+ border:1px solid #a9874d55;border-radius:13px;padding:15px;
+ text-align:center;box-shadow:0 10px 25px #0004;
 }
-
-main{
-  width:94%;
-  max-width:850px;
-  margin:35px auto;
+.preview{
+ height:110px;border-radius:8px;background:#101a15;
+ border:1px solid #b18b4a55;display:flex;align-items:center;
+ justify-content:center;margin-bottom:12px;overflow:hidden;
 }
-
-.screen{display:none}
-.screen.active{display:block}
-
-.panel{
-  padding:30px;
-  background:#fffaf055;
-  border:1px solid var(--gold);
-  box-shadow:0 10px 30px #00000010;
-}
-
-.eyebrow{
-  text-align:center;
-  color:#82643b;
-  font-size:11px;
-  letter-spacing:4px;
-}
-
-h1{
-  text-align:center;
-  font-size:65px;
-  letter-spacing:8px;
-  color:var(--green);
-  margin:15px 0;
-}
-
-.line{
-  height:2px;
-  width:70px;
-  background:var(--gold);
-  margin:20px auto;
-}
-
-.description{
-  text-align:center;
-  color:#786e5c;
-  line-height:1.8;
-}
-
-.setting-title{
-  text-align:center;
-  margin:30px 0 15px;
-  color:var(--green);
-}
-
-.time-options{
-  display:flex;
-  justify-content:center;
-  gap:9px;
-  flex-wrap:wrap;
-}
-
-.time-btn{
-  padding:13px 16px;
-  background:transparent;
-  border:1px solid var(--gold);
-  color:var(--green);
-  border-radius:3px;
-}
-
-.time-btn.active{
-  background:var(--green);
-  color:var(--cream);
-}
-
-.time-btn.master-btn{
-  background:#e7d2a8;
-  color:#65451d;
-  font-weight:bold;
-}
-
-.time-btn.master-btn.active{
-  background:var(--burgundy);
-  color:white;
-}
-
-.gold-btn{
-  display:block;
-  width:min(300px,100%);
-  margin:25px auto 0;
-  padding:15px;
-  color:var(--cream);
-  background:var(--green);
-  border:1px solid var(--gold);
-  letter-spacing:2px;
-  border-radius:3px;
-}
-
-.gold-btn:active,.fire-btn:active{
-  transform:scale(.97);
-}
-
-.note{
-  text-align:center;
-  font-size:11px;
-  color:#82643b;
-  margin-top:20px;
-}
-
-/* GAME */
-
+.preview canvas{width:100%;height:100%}
+.game-card h3{color:var(--gold);letter-spacing:2px;margin:8px 0}
+.game-card p{font-family:Arial,sans-serif;font-size:12px;color:var(--muted);min-height:30px}
+.game-card button{width:100%}
+footer{text-align:center;color:var(--muted);font-size:11px;letter-spacing:2px;padding:25px}
+#gameScreen{display:none}
 .game-top{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-bottom:15px;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+ margin-bottom:15px;
 }
-
-.game-stat{
-  background:var(--green);
-  color:var(--cream);
-  text-align:center;
-  padding:13px 5px;
-  border:1px solid var(--gold);
-}
-
-.game-stat small{
-  display:block;
-  color:#dfc99e;
-  font-size:10px;
-  letter-spacing:2px;
-  margin-bottom:6px;
-}
-
-.game-stat strong{font-size:24px}
-
+#gameTitle{color:var(--gold);letter-spacing:3px;font-size:22px}
+#gameInfo{font-family:Arial,sans-serif;color:var(--muted);font-size:13px}
 .game-area{
-  height:370px;
-  overflow:hidden;
-  position:relative;
-  border:2px solid var(--gold);
-  background-color:#e9dfca;
-  background-image:
-    linear-gradient(#18392b12 1px,transparent 1px),
-    linear-gradient(90deg,#18392b12 1px,transparent 1px);
-  background-size:35px 35px;
+ background:linear-gradient(145deg,#1a2a20,#101a15);
+ border:1px solid #a9874d77;border-radius:14px;padding:12px;
+ box-shadow:0 12px 35px #0005;
 }
-
-.game-label{
-  position:absolute;
-  top:10px;
-  left:12px;
-  font-size:9px;
-  letter-spacing:2px;
-  color:#9c8968;
-  pointer-events:none;
+canvas#gameCanvas{
+ display:block;width:100%;max-width:480px;height:auto;
+ margin:auto;background:#101a15;border:1px solid #a9874d55;
+ border-radius:7px;touch-action:none;
 }
-
-.word{
-  position:absolute;
-  top:-35px;
-  padding:5px 9px;
-  background:var(--green);
-  color:var(--cream);
-  border:1px solid var(--gold);
-  font-weight:bold;
-  font-size:15px;
-  white-space:nowrap;
-  pointer-events:none;
+#message{text-align:center;color:var(--gold);min-height:25px;margin:10px 0;font-family:Arial,sans-serif}
+#typeOptions{text-align:center;margin:10px 0}
+#typeOptions button{margin:4px}
+#typeInput{
+ display:block;width:100%;max-width:480px;margin:12px auto;
+ padding:14px;border-radius:8px;border:1px solid var(--gold);
+ background:#101a15;color:var(--cream);font-size:18px;text-align:center;
+ outline:none;
 }
-
-.plane{
-  position:absolute;
-  bottom:15px;
-  left:50%;
-  transform:translateX(-50%);
-  font-size:35px;
-  transition:left .2s;
+#controls{
+ display:flex;justify-content:center;align-items:center;gap:9px;
+ flex-wrap:wrap;margin:14px auto 5px;max-width:500px;
 }
-
-.bullet{
-  position:absolute;
-  width:4px;
-  height:18px;
-  background:var(--burgundy);
-  border-radius:5px;
-  animation:shoot .3s linear forwards;
-  pointer-events:none;
-}
-
-@keyframes shoot{
-  to{transform:translateY(-100px);opacity:0}
-}
-
-.game-controls{
-  display:flex;
-  gap:8px;
-  margin-top:15px;
-}
-
-.game-input{
-  flex:1;
-  min-width:0;
-  padding:14px;
-  background:#fffaf0;
-  border:1px solid var(--gold);
-  outline:none;
-  color:var(--green);
-  font-size:16px;
-}
-
-.fire-btn{
-  background:var(--burgundy);
-  color:white;
-  border:1px solid var(--gold);
-  padding:0 22px;
-  letter-spacing:2px;
-}
-
-.hint{
-  text-align:center;
-  color:#82643b;
-  font-size:12px;
-  margin-top:12px;
-}
-
-/* RESULTS */
-
-.result-title{
-  text-align:center;
-  color:var(--green);
-  font-size:35px;
-}
-
-.result-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin:25px 0;
-}
-
-.result-item{
-  background:var(--paper);
-  border:1px solid #b08d5770;
-  padding:20px 5px;
-  text-align:center;
-}
-
-.result-item small{
-  display:block;
-  color:#82643b;
-  font-size:10px;
-  letter-spacing:2px;
-}
-
-.result-item strong{
-  display:block;
-  color:var(--green);
-  font-size:28px;
-  margin-top:8px;
-}
-
-footer{
-  text-align:center;
-  padding:25px 10px;
-  border-top:1px solid #b08d5760;
-  color:#82643b;
-  font-size:11px;
-  letter-spacing:2px;
-}
-
+#controls button{min-width:65px}
+#actionButtons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+.small-note{text-align:center;font:12px Arial,sans-serif;color:var(--muted);margin:8px}
+.hidden{display:none!important}
 @media(max-width:500px){
-  .panel{padding:20px 12px}
-  h1{font-size:52px}
-  .game-area{height:340px}
-  .time-btn{padding:12px 13px;font-size:12px}
-  .game-controls{flex-wrap:wrap}
-  .game-input{flex-basis:100%}
-  .fire-btn{padding:13px;flex:1}
+ main{padding:14px 10px}
+ .logo{font-size:31px}
+ .game-card{padding:12px}
+ button{padding:12px 14px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div>
-    <div class="logo">TYPE</div>
-    <div class="subtitle">THE ART OF SPEED</div>
-  </div>
-  <div class="edition">
-    CLASSIC EDITION<br>EST. 2026
-  </div>
+ <div class="logo">TYPE</div>
+ <div class="subtitle">ARCADE COLLECTION</div>
+ <div class="subtitle">PUBLISHED BY AK AWANISH &amp; AYAN</div>
+ <button onclick="changeTheme()">CHANGE THEME</button>
 </header>
 
 <main>
+ <section id="homeScreen">
+  <h2 class="section-title">SELECT YOUR GAME</h2>
+  <div class="games">
 
-<!-- HOME SCREEN -->
-<section class="screen active" id="home">
+   <div class="game-card">
+    <div class="preview"><canvas id="previewType" width="300" height="110"></canvas></div>
+    <h3>TYPE</h3><p>Type falling words before they reach the bottom.</p>
+    <button class="primary" onclick="openGame('type')">PLAY NOW</button>
+   </div>
 
-<div class="panel">
-  <div class="eyebrow">A TYPING CHALLENGE</div>
+   <div class="game-card">
+    <div class="preview"><canvas id="previewCar" width="300" height="110"></canvas></div>
+    <h3>OLD KEYPAD CAR RACING</h3><p>Dodge traffic in a retro pixel racing game.</p>
+    <button class="primary" onclick="openGame('car')">PLAY NOW</button>
+   </div>
 
-  <h1>TYPE</h1>
-  <div class="line"></div>
+   <div class="game-card">
+    <div class="preview"><canvas id="previewBox" width="300" height="110"></canvas></div>
+    <h3>BOXING CHAMPION</h3><p>Challenge the computer opponent.</p>
+    <button class="primary" onclick="openGame('boxing')">PLAY NOW</button>
+   </div>
 
-  <p class="description">
-    Take command of your fighter jet.<br>
-    Type falling words and protect your territory.
-  </p>
+   <div class="game-card">
+    <div class="preview"><canvas id="previewTetris" width="300" height="110"></canvas></div>
+    <h3>TETRIS</h3><p>Arrange falling blocks and clear complete lines.</p>
+    <button class="primary" onclick="openGame('tetris')">PLAY NOW</button>
+   </div>
 
-  <div class="setting-title">SELECT YOUR MODE</div>
+   <div class="game-card">
+    <div class="preview"><canvas id="previewSnake" width="300" height="110"></canvas></div>
+    <h3>SNAKE CLASSIC</h3><p>Collect food and grow your snake.</p>
+    <button class="primary" onclick="openGame('snake')">PLAY NOW</button>
+   </div>
 
-  <div class="time-options">
-    <button type="button" class="time-btn active" data-mode="30">30 SEC</button>
-    <button type="button" class="time-btn" data-mode="60">60 SEC</button>
-    <button type="button" class="time-btn" data-mode="120">120 SEC</button>
-    <button type="button" class="time-btn master-btn" data-mode="master">MASTER ★</button>
   </div>
+ </section>
 
-  <button type="button" class="gold-btn" id="start">
-    START GAME →
-  </button>
-
-  <div class="note">TYPE THE WORD · FIRE THE JET · SCORE POINTS</div>
-</div>
-
-</section>
-
-<!-- GAME SCREEN -->
-<section class="screen" id="game">
-
+ <section id="gameScreen">
   <div class="game-top">
-    <div class="game-stat">
-      <small>SCORE</small>
-      <strong id="score">0</strong>
-    </div>
-
-    <div class="game-stat">
-      <small>TIME LEFT</small>
-      <strong id="timer">30</strong>
-    </div>
-
-    <div class="game-stat">
-      <small>DESTROYED</small>
-      <strong id="destroyed">0</strong>
-    </div>
+   <button onclick="goHome()">← HOME</button>
+   <div id="gameTitle">GAME</div>
+   <div id="gameInfo">READY</div>
   </div>
 
-  <div class="game-area" id="arena">
-    <div class="game-label">TYPE · DEFENCE COMMAND</div>
-    <div class="plane" id="plane">✈</div>
+  <div class="game-area">
+   <div id="typeOptions" class="hidden">
+    <button onclick="setTypeMode(30)">30 SEC</button>
+    <button onclick="setTypeMode(60)">60 SEC</button>
+    <button onclick="setTypeMode(120)">120 SEC</button>
+    <button onclick="setTypeMode(999)">MASTER</button>
+   </div>
+
+   <canvas id="gameCanvas" width="480" height="600"></canvas>
+   <input id="typeInput" class="hidden" type="text" placeholder="Type the falling word..." autocomplete="off" autocapitalize="off" spellcheck="false">
+   <div id="message">Press START to play</div>
+   <div id="controls"></div>
+   <div id="actionButtons">
+    <button class="primary" id="startBtn" onclick="startGame()">START</button>
+    <button id="pauseBtn" onclick="togglePause()">PAUSE</button>
+    <button onclick="restartGame()">RESTART</button>
+   </div>
+   <div class="small-note" id="helpText">Choose a game and press START.</div>
   </div>
-
-  <div class="game-controls">
-    <input
-      id="wordInput"
-      class="game-input"
-      type="text"
-      placeholder="Type a falling word..."
-      autocomplete="off"
-      autocapitalize="off"
-      spellcheck="false"
-    >
-    <button type="button" class="fire-btn" id="fire">FIRE ↗</button>
-  </div>
-
-  <div class="hint">Type the exact word and press ENTER or FIRE.</div>
-
-  <button type="button" class="gold-btn" id="end">END GAME</button>
-
-</section>
-
-<!-- RESULT SCREEN -->
-<section class="screen" id="result">
-
-<div class="panel">
-
-  <div class="eyebrow">MISSION COMPLETED</div>
-  <h2 class="result-title">YOUR RESULTS</h2>
-  <div class="line"></div>
-
-  <div class="result-grid">
-
-    <div class="result-item">
-      <small>TOTAL SCORE</small>
-      <strong id="finalScore">0</strong>
-    </div>
-
-    <div class="result-item">
-      <small>DESTROYED</small>
-      <strong id="finalDestroyed">0</strong>
-    </div>
-
-    <div class="result-item">
-      <small>ACCURACY</small>
-      <strong id="finalAccuracy">0%</strong>
-    </div>
-
-    <div class="result-item">
-      <small>WORDS MISSED</small>
-      <strong id="finalMissed">0</strong>
-    </div>
-
-  </div>
-
-  <p class="description" id="message">Well played, commander.</p>
-
-  <button type="button" class="gold-btn" id="again">PLAY AGAIN ↗</button>
-  <button type="button" class="gold-btn" id="menu">MAIN MENU</button>
-
-</div>
-</section>
-
+ </section>
 </main>
 
-<footer>PUBLISHED BY AK AWANISH</footer>
+<footer>TYPE ARCADE · AK AWANISH &amp; AYAN · 2026</footer>
 
 <script>
 "use strict";
 
-/* ==========================
-   TYPE GAME ENGINE
-========================== */
+/* ------------------------------------------------
+   COMMON GAME ENGINE
+------------------------------------------------ */
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
+const $=id=>document.getElementById(id);
 
-const get = id => document.getElementById(id);
+let currentGame="";
+let running=false;
+let paused=false;
+let gameOver=false;
+let animationId=0;
+let lastFrame=0;
+let elapsed=0;
+let themeIndex=0;
 
-const screens = {
-  home: get("home"),
-  game: get("game"),
-  result: get("result")
-};
-
-const arena = get("arena");
-const input = get("wordInput");
-const plane = get("plane");
-
-let mode = "30";
-let duration = 30;
-let master = false;
-
-let running = false;
-let score = 0;
-let destroyed = 0;
-let missed = 0;
-let wrong = 0;
-let timeLeft = 30;
-
-let words = [];
-let nextId = 0;
-let lastFrame = 0;
-let spawnTimer = 0;
-let animation = null;
-let timer = null;
-
-const bank = [
-  "apple","brave","dream","forest","gold",
-  "power","river","ocean","future","planet",
-  "shadow","silver","castle","master","victory",
-  "legend","freedom","courage","ancient","warrior",
-  "journey","wisdom","thunder","eagle","rocket",
-  "fighter","mission","target","energy","speed",
-  "focus","command","success","kingdom","battle",
-  "nature","winter","summer","horizon","diamond",
-  "history","galaxy","empire","storm","phantom",
-  "knight","honour","royal","falcon","tiger"
+const themes=[
+ {bg:"#101b16",panel:"#1b2b22",gold:"#c9a45c",cream:"#f2e8d2"},
+ {bg:"#101426",panel:"#202b46",gold:"#8eb9ef",cream:"#e9efff"},
+ {bg:"#211a10",panel:"#392b18",gold:"#e3b75e",cream:"#fff0cf"}
 ];
 
-/* SCREEN CONTROL */
-
-function show(name) {
-  Object.values(screens).forEach(s => s.classList.remove("active"));
-  screens[name].classList.add("active");
+function changeTheme(){
+ themeIndex=(themeIndex+1)%themes.length;
+ const t=themes[themeIndex];
+ document.documentElement.style.setProperty("--bg",t.bg);
+ document.documentElement.style.setProperty("--panel",t.panel);
+ document.documentElement.style.setProperty("--gold",t.gold);
+ document.documentElement.style.setProperty("--cream",t.cream);
 }
 
-/* MODE BUTTONS */
+function say(text){$("message").textContent=text}
+function info(text){$("gameInfo").textContent=text}
+function help(text){$("helpText").textContent=text}
 
-document.querySelectorAll(".time-btn").forEach(button => {
-  button.addEventListener("click", function() {
+function stopEngine(){
+ running=false;
+ paused=false;
+ if(animationId)cancelAnimationFrame(animationId);
+ animationId=0;
+}
 
-    if (running) return;
+function goHome(){
+ stopEngine();
+ currentGame="";
+ $("gameScreen").style.display="none";
+ $("homeScreen").style.display="block";
+ $("typeInput").classList.add("hidden");
+ $("typeOptions").classList.add("hidden");
+ $("controls").innerHTML="";
+ drawPreviews();
+}
 
-    document.querySelectorAll(".time-btn").forEach(b => {
-      b.classList.remove("active");
-    });
+function openGame(name){
+ stopEngine();
+ currentGame=name;
+ gameOver=false;
+ elapsed=0;
+ $("homeScreen").style.display="none";
+ $("gameScreen").style.display="block";
+ $("typeInput").classList.toggle("hidden",name!=="type");
+ $("typeOptions").classList.toggle("hidden",name!=="type");
+ $("typeInput").value="";
 
-    this.classList.add("active");
+ const titles={
+  type:"TYPE",
+  car:"OLD KEYPAD CAR RACING",
+  boxing:"BOXING CHAMPION",
+  tetris:"TETRIS",
+  snake:"SNAKE CLASSIC"
+ };
+ $("gameTitle").textContent=titles[name];
+ $("pauseBtn").textContent="PAUSE";
+ $("startBtn").textContent="START";
+ buildControls();
+ resetGame();
+ drawGame();
+}
 
-    mode = this.dataset.mode;
-    master = mode === "master";
+function buildControls(){
+ const area=$("controls");
+ area.innerHTML="";
+ let buttons=[];
 
-    duration = master ? 120 : Number(mode);
+ if(currentGame==="car"){
+  buttons=[
+   ["◀ LEFT",()=>moveCar(-1)],
+   ["RIGHT ▶",()=>moveCar(1)]
+  ];
+  help("Use LEFT / RIGHT or keyboard arrow keys.");
+ }
+ if(currentGame==="boxing"){
+  buttons=[
+   ["PUNCH",punch],
+   ["BLOCK",block],
+   ["RELEASE",releaseBlock],
+   ["DODGE",dodge]
+  ];
+  help("Use the buttons or A, S, D, F on your keyboard.");
+ }
+ if(currentGame==="tetris"){
+  buttons=[
+   ["◀",()=>movePiece(-1)],
+   ["ROTATE",rotatePiece],
+   ["▶",()=>movePiece(1)],
+   ["▼ DROP",hardDrop]
+  ];
+  help("Arrow keys: move · Up: rotate · Space: drop.");
+ }
+ if(currentGame==="snake"){
+  buttons=[
+   ["▲",()=>changeDirection(0,-1)],
+   ["◀",()=>changeDirection(-1,0)],
+   ["▼",()=>changeDirection(0,1)],
+   ["▶",()=>changeDirection(1,0)]
+  ];
+  help("Use arrow keys or the buttons to steer.");
+ }
+ if(currentGame==="type"){
+  help("Type each falling word. Correct words disappear automatically.");
+ }
+ buttons.forEach(([label,fn])=>{
+  const b=document.createElement("button");
+  b.textContent=label;
+  b.addEventListener("click",fn);
+  area.appendChild(b);
+ });
+}
 
+function startGame(){
+ if(running)return;
+ if(gameOver)resetGame();
+ running=true;
+ paused=false;
+ lastFrame=0;
+ $("pauseBtn").textContent="PAUSE";
+ $("startBtn").textContent="RUNNING";
+ say("Game started!");
+ if(currentGame==="type")$("typeInput").focus();
+ animationId=requestAnimationFrame(loop);
+}
+
+function togglePause(){
+ if(!running && !paused)return;
+ if(running){
+  running=false;
+  paused=true;
+  $("pauseBtn").textContent="RESUME";
+  say("Game paused");
+  if(animationId)cancelAnimationFrame(animationId);
+  animationId=0;
+ }else if(paused){
+  running=true;
+  paused=false;
+  $("pauseBtn").textContent="PAUSE";
+  lastFrame=0;
+  animationId=requestAnimationFrame(loop);
+  say("Game resumed");
+ }
+}
+
+function restartGame(){
+ stopEngine();
+ resetGame();
+ startGame();
+}
+
+function endGame(message){
+ running=false;
+ paused=false;
+ gameOver=true;
+ if(animationId)cancelAnimationFrame(animationId);
+ animationId=0;
+ $("startBtn").textContent="PLAY AGAIN";
+ $("pauseBtn").textContent="PAUSE";
+ say(message);
+}
+
+function resetGame(){
+ stopEngine();
+ gameOver=false;
+ elapsed=0;
+ $("startBtn").textContent="START";
+ $("pauseBtn").textContent="PAUSE";
+ $("typeInput").value="";
+ say("Press START to play");
+
+ if(currentGame==="type")resetType();
+ if(currentGame==="car")resetCar();
+ if(currentGame==="boxing")resetBoxing();
+ if(currentGame==="tetris")resetTetris();
+ if(currentGame==="snake")resetSnake();
+
+ drawGame();
+}
+
+function loop(timestamp){
+ if(!running)return;
+ if(!lastFrame)lastFrame=timestamp;
+ let dt=Math.min((timestamp-lastFrame)/1000,0.05);
+ lastFrame=timestamp;
+ elapsed+=dt;
+
+ try{
+  updateGame(dt);
+  drawGame();
+ }catch(error){
+  console.error(error);
+  endGame("Game error: "+error.message);
+ }
+ if(running)animationId=requestAnimationFrame(loop);
+}
+
+function updateGame(dt){
+ if(currentGame==="type")updateType(dt);
+ if(currentGame==="car")updateCar(dt);
+ if(currentGame==="boxing")updateBoxing(dt);
+ if(currentGame==="tetris")updateTetris(dt);
+ if(currentGame==="snake")updateSnake(dt);
+}
+
+function drawGame(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ if(currentGame==="type")drawType();
+ if(currentGame==="car")drawCar();
+ if(currentGame==="boxing")drawBoxing();
+ if(currentGame==="tetris")drawTetris();
+ if(currentGame==="snake")drawSnake();
+}
+
+function roundedRect(c,x,y,w,h,r,color){
+ c.fillStyle=color;
+ c.beginPath();
+ c.roundRect(x,y,w,h,r);
+ c.fill();
+}
+
+/* ------------------------------------------------
+   GAME 1: TYPE - TYPING DEFENCE
+------------------------------------------------ */
+const wordList=[
+ "apple","green","power","dream","speed","light","river","stone",
+ "music","happy","smart","brave","world","magic","night","cloud",
+ "gold","king","queen","star","game","pixel","classic","future",
+ "victory","school","planet","rocket","silver","forest","energy"
+];
+
+let typeWords=[];
+let typeScore=0;
+let typeLives=5;
+let typeTime=60;
+let typeMode=60;
+let typeSpawn=0;
+let typeSpeed=45;
+
+function setTypeMode(seconds){
+ typeMode=seconds;
+ typeTime=seconds===999?0:seconds;
+ $("typeInput").value="";
+ say(seconds===999?"MASTER MODE SELECTED":"TIME MODE: "+seconds+" SECONDS");
+ if(currentGame==="type"&&!running){
+  resetType();
+  say(seconds===999?"MASTER MODE READY":seconds+" SECOND MODE READY");
+ }
+}
+
+function resetType(){
+ typeWords=[];
+ typeScore=0;
+ typeLives=5;
+ typeTime=typeMode===999?0:typeMode;
+ typeSpawn=0;
+ typeSpeed=typeMode===999?100:45;
+ updateTypeInfo();
+}
+
+function updateTypeInfo(){
+ info("SCORE: "+typeScore+"  |  LIVES: "+typeLives+
+ (typeMode===999?"  | MASTER":"  | TIME: "+Math.ceil(typeTime)));
+}
+
+function updateType(dt){
+ typeSpawn+=dt;
+ const spawnDelay=typeMode===999?0.75:1.45;
+ if(typeSpawn>spawnDelay){
+  typeSpawn=0;
+  const word=wordList[Math.floor(Math.random()*wordList.length)];
+  typeWords.push({
+   text:word,
+   x:25+Math.random()*350,
+   y:25,
+   speed:typeSpeed+(Math.random()*15)
   });
+ }
+ typeWords.forEach(w=>w.y+=w.speed*dt);
+
+ for(let i=typeWords.length-1;i>=0;i--){
+  if(typeWords[i].y>575){
+   typeWords.splice(i,1);
+   typeLives--;
+   if(typeLives<=0){updateTypeInfo();endGame("GAME OVER · SCORE: "+typeScore);return}
+  }
+ }
+ if(typeMode!==999){
+  typeTime-=dt;
+  if(typeTime<=0){
+   typeTime=0;
+   updateTypeInfo();
+   endGame("TIME UP · FINAL SCORE: "+typeScore);
+  }
+ }
+ updateTypeInfo();
+}
+
+$("typeInput").addEventListener("input",function(){
+ if(currentGame!=="type"||!running)return;
+ const value=this.value.trim().toLowerCase();
+ if(!value)return;
+ const index=typeWords.findIndex(w=>w.text===value);
+ if(index!==-1){
+  typeWords.splice(index,1);
+  typeScore+=10;
+  this.value="";
+  say("+10 POINTS");
+  updateTypeInfo();
+ }
 });
 
-/* STOP GAME */
-
-function stop() {
-  running = false;
-
-  if (animation !== null) {
-    cancelAnimationFrame(animation);
-    animation = null;
-  }
-
-  if (timer !== null) {
-    clearInterval(timer);
-    timer = null;
-  }
+function drawType(){
+ ctx.fillStyle="#101a15";ctx.fillRect(0,0,480,600);
+ ctx.strokeStyle="#253d2e";ctx.lineWidth=1;
+ for(let y=0;y<600;y+=40){
+  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(480,y);ctx.stroke();
+ }
+ ctx.fillStyle="#c9a45c";ctx.font="bold 19px Georgia";
+ ctx.fillText("TYPING DEFENCE",145,32);
+ ctx.fillStyle="#bd5b50";ctx.fillRect(0,575,480,3);
+ typeWords.forEach(w=>{
+  roundedRect(ctx,w.x-8,w.y-24,w.text.length*12+18,32,6,"#263d2e");
+  ctx.fillStyle="#f2e8d2";
+  ctx.font="bold 19px monospace";
+  ctx.fillText(w.text,w.x,w.y);
+ });
+ ctx.fillStyle="#a9b5a9";ctx.font="14px Arial";
+ ctx.fillText("TYPE THE WORD TO REMOVE IT",125,555);
 }
 
-/* CLEAR ARENA */
+/* ------------------------------------------------
+   GAME 2: OLD KEYPAD CAR RACING
+------------------------------------------------ */
+let carLane=1;
+let traffic=[];
+let carScore=0;
+let carSpeed=230;
+let roadOffset=0;
+let carSpawn=0;
 
-function clearArena() {
-  words.forEach(w => w.el.remove());
-  words = [];
-
-  arena.querySelectorAll(".bullet").forEach(b => b.remove());
+function resetCar(){
+ carLane=1;traffic=[];carScore=0;carSpeed=230;roadOffset=0;carSpawn=0;
+ info("DISTANCE: 0");
 }
 
-/* START GAME */
-
-function startGame() {
-
-  stop();
-  clearArena();
-
-  score = 0;
-  destroyed = 0;
-  missed = 0;
-  wrong = 0;
-
-  timeLeft = duration;
-  nextId = 0;
-  spawnTimer = 0;
-  lastFrame = 0;
-
-  get("score").textContent = "0";
-  get("destroyed").textContent = "0";
-  get("timer").textContent = timeLeft;
-
-  plane.style.left = "50%";
-  input.value = "";
-
-  show("game");
-
-  running = true;
-  input.focus();
-
-  timer = setInterval(() => {
-
-    if (!running) return;
-
-    timeLeft--;
-    get("timer").textContent = timeLeft;
-
-    if (timeLeft <= 0) finishGame();
-
-  }, 1000);
-
-  animation = requestAnimationFrame(gameLoop);
+function moveCar(dir){
+ if(currentGame!=="car"||gameOver)return;
+ carLane=Math.max(0,Math.min(2,carLane+dir));
 }
 
-get("start").addEventListener("click", startGame);
+function updateCar(dt){
+ roadOffset=(roadOffset+carSpeed*dt)%80;
+ carSpawn+=dt;
+ if(carSpawn>0.95){
+  carSpawn=0;
+  const lane=Math.floor(Math.random()*3);
+  traffic.push({lane:lane,y:-100,color:["#b75a4c","#d2b45d","#628ca3"][Math.floor(Math.random()*3)]});
+ }
+ traffic.forEach(t=>t.y+=carSpeed*dt);
+ traffic=traffic.filter(t=>t.y<650);
+ carScore+=dt*10;
+ carSpeed+=dt*2;
 
-/* SPAWN WORD */
-
-function spawnWord() {
-
-  const value = bank[Math.floor(Math.random() * bank.length)];
-
-  const el = document.createElement("div");
-  el.className = "word";
-  el.textContent = value;
-
-  const max = Math.max(10, arena.clientWidth - 110);
-  const x = 10 + Math.random() * (max - 10);
-
-  el.style.left = x + "px";
-  el.style.top = "-35px";
-
-  arena.appendChild(el);
-
-  words.push({
-    id: nextId++,
-    text: value,
-    el: el,
-    x: x,
-    y: -35,
-    speed: master
-      ? 145 + Math.random() * 65
-      : 42 + Math.random() * 23
-  });
-}
-
-/* GAME LOOP */
-
-function gameLoop(timestamp) {
-
-  if (!running) return;
-
-  if (!lastFrame) lastFrame = timestamp;
-
-  const delta = Math.min((timestamp - lastFrame) / 1000, 0.05);
-  lastFrame = timestamp;
-
-  spawnTimer += delta;
-
-  const interval = master ? 0.48 : 1.35;
-  const limit = master ? 12 : 7;
-
-  if (spawnTimer >= interval) {
-    if (words.length < limit) spawnWord();
-    spawnTimer = 0;
+ for(const t of traffic){
+  if(t.lane===carLane&&t.y>460&&t.y<555){
+   endGame("CRASH! DISTANCE: "+Math.floor(carScore));
+   return;
   }
-
-  const height = arena.clientHeight;
-
-  for (let i = words.length - 1; i >= 0; i--) {
-
-    const w = words[i];
-
-    w.y += w.speed * delta;
-    w.el.style.top = w.y + "px";
-
-    if (w.y >= height - 35) {
-      w.el.remove();
-      words.splice(i, 1);
-      missed++;
-    }
-  }
-
-  animation = requestAnimationFrame(gameLoop);
+ }
+ info("DISTANCE: "+Math.floor(carScore));
 }
 
-/* FIRE */
-
-function fire() {
-
-  if (!running) return;
-
-  const typed = input.value.trim().toLowerCase();
-
-  if (!typed) return;
-
-  const index = words.findIndex(w => w.text === typed);
-
-  if (index === -1) {
-    wrong++;
-    input.value = "";
-    return;
-  }
-
-  const target = words[index];
-
-  const x = target.x + target.el.offsetWidth / 2;
-
-  plane.style.left = x + "px";
-
-  const bullet = document.createElement("div");
-  bullet.className = "bullet";
-  bullet.style.left = (x - 2) + "px";
-  bullet.style.bottom = "58px";
-
-  arena.appendChild(bullet);
-
-  setTimeout(() => bullet.remove(), 350);
-
-  target.el.remove();
-  words.splice(index, 1);
-
-  destroyed++;
-  score += master ? 20 : 10;
-
-  get("score").textContent = score;
-  get("destroyed").textContent = destroyed;
-
-  input.value = "";
-
-  setTimeout(() => {
-    if (running) plane.style.left = "50%";
-  }, 300);
+function drawVehicle(x,y,color){
+ roundedRect(ctx,x-19,y-32,38,65,7,color);
+ roundedRect(ctx,x-14,y-23,28,20,4,"#b6c5b2");
+ ctx.fillStyle="#17231c";
+ ctx.fillRect(x-13,y+4,26,15);
+ ctx.fillStyle="#f1d27c";
+ ctx.fillRect(x-15,y-29,8,5);
+ ctx.fillRect(x+7,y-29,8,5);
+ ctx.fillStyle="#101010";
+ ctx.fillRect(x-23,y-20,5,13);
+ ctx.fillRect(x+18,y-20,5,13);
+ ctx.fillRect(x-23,y+17,5,13);
+ ctx.fillRect(x+18,y+17,5,13);
 }
 
-get("fire").addEventListener("click", fire);
+function drawCar(){
+ ctx.fillStyle="#18231d";ctx.fillRect(0,0,480,600);
+ ctx.fillStyle="#26392d";ctx.fillRect(40,0,400,600);
+ ctx.fillStyle="#d1b66d";
+ ctx.fillRect(40,0,4,600);ctx.fillRect(436,0,4,600);
+ ctx.strokeStyle="#d5cba7";ctx.lineWidth=4;ctx.setLineDash([28,25]);
+ ctx.lineDashOffset=-roadOffset;
+ ctx.beginPath();ctx.moveTo(173,0);ctx.lineTo(173,600);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(306,0);ctx.lineTo(306,600);ctx.stroke();
+ ctx.setLineDash([]);
+ traffic.forEach(t=>drawVehicle(106+t.lane*133,t.y,t.color));
+ drawVehicle(106+carLane*133,510,"#d2b45d");
+ ctx.fillStyle="#f2e8d2";ctx.font="bold 16px Arial";
+ ctx.fillText("RETRO ROAD",175,30);
+}
 
-input.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    event.preventDefault();
-    fire();
+/* ------------------------------------------------
+   GAME 3: BOXING CHAMPION
+------------------------------------------------ */
+let playerHP=100;
+let cpuHP=100;
+let boxingClock=0;
+let playerGuard=false;
+let playerDodge=0;
+let playerPunch=0;
+let cpuPunch=0;
+let boxingScore=0;
+
+function resetBoxing(){
+ playerHP=100;cpuHP=100;boxingClock=0;
+ playerGuard=false;playerDodge=0;playerPunch=0;cpuPunch=0;boxingScore=0;
+ info("YOU: 100  |  CPU: 100");
+}
+
+function punch(){
+ if(currentGame!=="boxing"||!running||playerPunch>0||gameOver)return;
+ playerPunch=0.45;
+ const hit=8+Math.floor(Math.random()*8);
+ cpuHP=Math.max(0,cpuHP-hit);
+ boxingScore+=hit;
+ say("HIT! -"+hit+" CPU HEALTH");
+ updateBoxInfo();
+ if(cpuHP<=0)endGame("YOU WIN! · CPU DEFEATED");
+}
+
+function block(){
+ if(currentGame==="boxing"&&!gameOver){playerGuard=true;say("BLOCKING");}
+}
+function releaseBlock(){
+ playerGuard=false;
+ if(currentGame==="boxing"&&!gameOver)say("GUARD RELEASED");
+}
+function dodge(){
+ if(currentGame!=="boxing"||!running||gameOver)return;
+ playerDodge=0.7;
+ say("DODGE!");
+}
+
+function updateBoxInfo(){
+ info("YOU: "+playerHP+"  |  CPU: "+cpuHP);
+}
+
+function updateBoxing(dt){
+ boxingClock+=dt;
+ playerPunch=Math.max(0,playerPunch-dt);
+ playerDodge=Math.max(0,playerDodge-dt);
+ cpuPunch=Math.max(0,cpuPunch-dt);
+
+ if(boxingClock>1.3&&cpuPunch===0){
+  boxingClock=0;
+  cpuPunch=0.5;
+  if(playerDodge<=0){
+   let damage=playerGuard?3:10+Math.floor(Math.random()*7);
+   playerHP=Math.max(0,playerHP-damage);
+   say(playerGuard?"BLOCKED! DAMAGE "+damage:"CPU HIT! -"+damage);
+  }else{
+   say("YOU DODGED THE ATTACK!");
   }
+ }
+ updateBoxInfo();
+ if(playerHP<=0)endGame("CPU WINS · TRY AGAIN");
+}
+
+function drawHealth(x,y,width,value,color,label){
+ ctx.fillStyle="#493d32";ctx.fillRect(x,y,width,14);
+ ctx.fillStyle=color;ctx.fillRect(x,y,width*(value/100),14);
+ ctx.strokeStyle="#e1c17a";ctx.strokeRect(x,y,width,14);
+ ctx.fillStyle="#f2e8d2";ctx.font="bold 14px Arial";ctx.fillText(label,x,y-8);
+}
+
+function drawFighter(x,y,color,flip,isPlayer){
+ ctx.save();
+ ctx.translate(x,y);
+ if(flip)ctx.scale(-1,1);
+ const active=isPlayer?playerPunch>0:cpuPunch>0;
+ const dodgePose=isPlayer&&playerDodge>0;
+ ctx.fillStyle="#171b18";
+ ctx.fillRect(-20,45,17,48);
+ ctx.fillRect(5,45,17,48);
+ ctx.fillStyle=color;
+ ctx.fillRect(-24,-8,48,57);
+ ctx.fillStyle="#d8ad86";
+ ctx.fillRect(-19,-49,38,39);
+ ctx.fillStyle="#30251d";
+ ctx.fillRect(-20,-53,40,12);
+ ctx.fillStyle="#1a211b";
+ ctx.fillRect(-10,-34,5,5);ctx.fillRect(8,-34,5,5);
+ ctx.fillStyle=color;
+ if(active){
+  ctx.fillRect(17,-3,45,14);
+  ctx.fillStyle="#f0c9a4";ctx.fillRect(55,-6,17,18);
+ }else if(dodgePose){
+  ctx.fillRect(-38,0,17,15);
+  ctx.fillRect(20,-5,18,16);
+ }else{
+  ctx.fillRect(-38,-10,17,22);
+  ctx.fillRect(21,-10,17,22);
+ }
+ ctx.restore();
+}
+
+function drawBoxing(){
+ ctx.fillStyle="#18251e";ctx.fillRect(0,0,480,600);
+ ctx.fillStyle="#283d30";ctx.fillRect(25,100,430,390);
+ ctx.strokeStyle="#c9a45c";ctx.lineWidth=5;
+ [125,215,305,395].forEach(y=>{
+  ctx.beginPath();ctx.moveTo(25,y);ctx.lineTo(455,y);ctx.stroke();
+ });
+ ctx.fillStyle="#101a15";ctx.fillRect(25,420,430,70);
+ drawHealth(35,55,180,playerHP,"#6d9b65","PLAYER");
+ drawHealth(265,55,180,cpuHP,"#b75a4c","CPU");
+ drawFighter(150,310,"#668c72",false,true);
+ drawFighter(330,310,"#ad6252",true,false);
+ ctx.fillStyle="#e4c77d";ctx.font="bold 17px Georgia";
+ ctx.fillText("BOXING CHAMPION",145,525);
+ ctx.fillStyle="#a9b5a9";ctx.font="13px Arial";
+ ctx.fillText(playerGuard?"GUARD ACTIVE":"FIGHT!",205,555);
+}
+
+/* ------------------------------------------------
+   GAME 4: TETRIS
+------------------------------------------------ */
+const COLS=10,ROWS=20,CELL=26;
+const SHAPES=[
+ {m:[[1,1,1,1]],c:"#65c5bd"},
+ {m:[[1,1],[1,1]],c:"#d7b75e"},
+ {m:[[0,1,0],[1,1,1]],c:"#a58acb"},
+ {m:[[1,0,0],[1,1,1]],c:"#6e9bd0"},
+ {m:[[0,0,1],[1,1,1]],c:"#d58b57"},
+ {m:[[1,1,0],[0,1,1]],c:"#75ad78"},
+ {m:[[0,1,1],[1,1,0]],c:"#bd6d72"}
+];
+let board=[];
+let activePiece=null;
+let tetrisScore=0;
+let tetrisLines=0;
+let fallTimer=0;
+let fallSpeed=0.65;
+
+function emptyBoard(){
+ return Array.from({length:ROWS},()=>Array(COLS).fill(0));
+}
+function copyMatrix(m){return m.map(row=>row.slice())}
+function makePiece(){
+ const shape=SHAPES[Math.floor(Math.random()*SHAPES.length)];
+ return {m:copyMatrix(shape.m),c:shape.c,x:3,y:0};
+}
+function resetTetris(){
+ board=emptyBoard();
+ activePiece=makePiece();
+ tetrisScore=0;tetrisLines=0;fallTimer=0;fallSpeed=0.65;
+ updateTetrisInfo();
+}
+function updateTetrisInfo(){
+ info("SCORE: "+tetrisScore+"  |  LINES: "+tetrisLines);
+}
+function collision(piece,dx=0,dy=0,matrix=piece.m){
+ for(let y=0;y<matrix.length;y++){
+  for(let x=0;x<matrix[y].length;x++){
+   if(!matrix[y][x])continue;
+   const nx=piece.x+x+dx,ny=piece.y+y+dy;
+   if(nx<0||nx>=COLS||ny>=ROWS)return true;
+   if(ny>=0&&board[ny][nx])return true;
+  }
+ }
+ return false;
+}
+function movePiece(dx){
+ if(currentGame!=="tetris"||!running||gameOver||!activePiece)return;
+ if(!collision(activePiece,dx,0))activePiece.x+=dx;
+}
+function rotatePiece(){
+ if(currentGame!=="tetris"||!running||gameOver||!activePiece)return;
+ const rotated=activePiece.m[0].map((_,i)=>activePiece.m.map(row=>row[i]).reverse());
+ if(!collision(activePiece,0,0,rotated))activePiece.m=rotated;
+}
+function lockPiece(){
+ activePiece.m.forEach((row,y)=>row.forEach((v,x)=>{
+  if(v){
+   const by=activePiece.y+y,bx=activePiece.x+x;
+   if(by>=0&&by<ROWS&&bx>=0&&bx<COLS)board[by][bx]=activePiece.c;
+  }
+ }));
+ let cleared=0;
+ for(let y=ROWS-1;y>=0;y--){
+  if(board[y].every(v=>v)){
+   board.splice(y,1);
+   board.unshift(Array(COLS).fill(0));
+   cleared++;y++;
+  }
+ }
+ if(cleared){
+  tetrisLines+=cleared;
+  tetrisScore+=[0,100,300,500,800][cleared]||800;
+  fallSpeed=Math.max(0.12,0.65-tetrisLines*0.015);
+ }
+ activePiece=makePiece();
+ updateTetrisInfo();
+ if(collision(activePiece))endGame("GAME OVER · SCORE: "+tetrisScore);
+}
+function dropPiece(){
+ if(currentGame!=="tetris"||!running||gameOver||!activePiece)return;
+ while(!collision(activePiece,0,1))activePiece.y++;
+ lockPiece();
+}
+function updateTetris(dt){
+ fallTimer+=dt;
+ if(fallTimer>=fallSpeed){
+  fallTimer=0;
+  if(!collision(activePiece,0,1))activePiece.y++;
+  else lockPiece();
+ }
+}
+function drawBlock(x,y,color,size=CELL){
+ ctx.fillStyle=color;ctx.fillRect(x,y,size-1,size-1);
+ ctx.fillStyle="#ffffff33";ctx.fillRect(x+2,y+2,size-5,3);
+ ctx.strokeStyle="#101a15";ctx.strokeRect(x,y,size-1,size-1);
+}
+function drawTetris(){
+ ctx.fillStyle="#101a15";ctx.fillRect(0,0,480,600);
+ const ox=(480-COLS*CELL)/2,oy=30;
+ ctx.fillStyle="#19291f";ctx.fillRect(ox,oy,COLS*CELL,ROWS*CELL);
+ ctx.strokeStyle="#293e30";ctx.lineWidth=1;
+ for(let x=0;x<=COLS;x++){
+  ctx.beginPath();ctx.moveTo(ox+x*CELL,oy);ctx.lineTo(ox+x*CELL,oy+ROWS*CELL);ctx.stroke();
+ }
+ for(let y=0;y<=ROWS;y++){
+  ctx.beginPath();ctx.moveTo(ox,oy+y*CELL);ctx.lineTo(ox+COLS*CELL,oy+y*CELL);ctx.stroke();
+ }
+ board.forEach((row,y)=>row.forEach((v,x)=>{if(v)drawBlock(ox+x*CELL,oy+y*CELL,v)}));
+ if(activePiece){
+  activePiece.m.forEach((row,y)=>row.forEach((v,x)=>{
+   if(v)drawBlock(ox+(activePiece.x+x)*CELL,oy+(activePiece.y+y)*CELL,activePiece.c);
+  }));
+ }
+ ctx.fillStyle="#c9a45c";ctx.font="bold 18px Georgia";
+ ctx.fillText("TETRIS",190,585);
+}
+
+/* ------------------------------------------------
+   GAME 5: SNAKE CLASSIC
+------------------------------------------------ */
+const SNAKE_CELL=20;
+const SNAKE_COLS=24,SNAKE_ROWS=30;
+let snake=[];
+let food={x:10,y:10};
+let direction={x:1,y:0};
+let nextDirection={x:1,y:0};
+let snakeTimer=0;
+let snakeSpeed=0.13;
+let snakeScore=0;
+
+function resetSnake(){
+ snake=[{x:8,y:15},{x:7,y:15},{x:6,y:15}];
+ direction={x:1,y:0};
+ nextDirection={x:1,y:0};
+ snakeTimer=0;snakeSpeed=0.13;snakeScore=0;
+ placeFood();
+ info("SCORE: 0");
+}
+function placeFood(){
+ let tries=0;
+ do{
+  food={x:Math.floor(Math.random()*SNAKE_COLS),y:Math.floor(Math.random()*SNAKE_ROWS)};
+  tries++;
+ }while(snake.some(s=>s.x===food.x&&s.y===food.y)&&tries<500);
+}
+function changeDirection(x,y){
+ if(currentGame!=="snake"||gameOver)return;
+ if(x===-direction.x&&y===-direction.y)return;
+ nextDirection={x,y};
+}
+function updateSnake(dt){
+ snakeTimer+=dt;
+ if(snakeTimer<snakeSpeed)return;
+ snakeTimer=0;
+ direction={...nextDirection};
+ const head={x:snake[0].x+direction.x,y:snake[0].y+direction.y};
+ if(head.x<0||head.x>=SNAKE_COLS||head.y<0||head.y>=SNAKE_ROWS){
+  endGame("GAME OVER · SCORE: "+snakeScore);return;
+ }
+ const eating=head.x===food.x&&head.y===food.y;
+ const body=eating?snake:snake.slice(0,-1);
+ if(body.some(s=>s.x===head.x&&s.y===head.y)){
+  endGame("GAME OVER · SCORE: "+snakeScore);return;
+ }
+ snake.unshift(head);
+ if(eating){
+  snakeScore+=10;
+  snakeSpeed=Math.max(0.065,snakeSpeed-0.002);
+  placeFood();
+ }else snake.pop();
+ info("SCORE: "+snakeScore);
+}
+function drawSnake(){
+ ctx.fillStyle="#101a15";ctx.fillRect(0,0,480,600);
+ ctx.fillStyle="#19291f";ctx.fillRect(0,0,480,600);
+ ctx.strokeStyle="#263b2c";ctx.lineWidth=.5;
+ for(let x=0;x<=SNAKE_COLS;x++){
+  ctx.beginPath();ctx.moveTo(x*SNAKE_CELL,0);ctx.lineTo(x*SNAKE_CELL,600);ctx.stroke();
+ }
+ for(let y=0;y<=SNAKE_ROWS;y++){
+  ctx.beginPath();ctx.moveTo(0,y*SNAKE_CELL);ctx.lineTo(480,y*SNAKE_CELL);ctx.stroke();
+ }
+ ctx.fillStyle="#c96b54";
+ ctx.beginPath();
+ ctx.arc(food.x*SNAKE_CELL+10,food.y*SNAKE_CELL+10,8,0,Math.PI*2);
+ ctx.fill();
+ snake.forEach((s,i)=>{
+  roundedRect(ctx,s.x*SNAKE_CELL+1,s.y*SNAKE_CELL+1,18,18,4,i===0?"#d1b15e":"#6d9b65");
+ });
+}
+
+/* ------------------------------------------------
+   KEYBOARD SUPPORT
+------------------------------------------------ */
+document.addEventListener("keydown",function(e){
+ if(currentGame==="type"&&e.target===$("typeInput"))return;
+ const k=e.key.toLowerCase();
+
+ if(currentGame==="car"){
+  if(k==="arrowleft"||k==="a"){e.preventDefault();moveCar(-1)}
+  if(k==="arrowright"||k==="d"){e.preventDefault();moveCar(1)}
+ }
+ if(currentGame==="boxing"){
+  if(k==="a")punch();
+  if(k==="s")block();
+  if(k==="d")releaseBlock();
+  if(k==="f")dodge();
+ }
+ if(currentGame==="tetris"){
+  if(k==="arrowleft"||k==="a"){e.preventDefault();movePiece(-1)}
+  if(k==="arrowright"||k==="d"){e.preventDefault();movePiece(1)}
+  if(k==="arrowdown"||k==="s"){e.preventDefault();dropOne()}
+  if(k==="arrowup"||k==="w"){e.preventDefault();rotatePiece()}
+  if(k===" "){e.preventDefault();hardDrop()}
+ }
+ if(currentGame==="snake"){
+  if(k==="arrowup"||k==="w"){e.preventDefault();changeDirection(0,-1)}
+  if(k==="arrowdown"||k==="s"){e.preventDefault();changeDirection(0,1)}
+  if(k==="arrowleft"||k==="a"){e.preventDefault();changeDirection(-1,0)}
+  if(k==="arrowright"||k==="d"){e.preventDefault();changeDirection(1,0)}
+ }
+ if(k==="escape")togglePause();
 });
 
-/* RESULTS */
-
-function finishGame() {
-
-  if (!running) return;
-
-  stop();
-
-  const total = destroyed + missed + wrong;
-  const accuracy = total ? Math.round(destroyed / total * 100) : 0;
-
-  get("finalScore").textContent = score;
-  get("finalDestroyed").textContent = destroyed;
-  get("finalAccuracy").textContent = accuracy + "%";
-  get("finalMissed").textContent = missed;
-
-  let message = "Well played, commander.";
-
-  if (master && score >= 300) {
-    message = "MASTER COMMANDER! Outstanding performance.";
-  } else if (score >= 300) {
-    message = "Excellent mission! You are a true ace pilot.";
-  } else if (score >= 150) {
-    message = "Great performance! Keep improving.";
-  } else if (score > 0) {
-    message = "Good effort. Your next mission awaits.";
-  } else {
-    message = "Every commander starts somewhere. Try again!";
-  }
-
-  get("message").textContent = message;
-
-  clearArena();
-  show("result");
+function dropOne(){
+ if(currentGame!=="tetris"||!running||gameOver||!activePiece)return;
+ if(!collision(activePiece,0,1))activePiece.y++;
+ else lockPiece();
 }
+function hardDrop(){dropPiece()}
 
-/* END GAME */
+/* ------------------------------------------------
+   PREVIEW DRAWINGS
+------------------------------------------------ */
+function drawPreviews(){
+ const p1=$("previewType").getContext("2d");
+ p1.fillStyle="#101a15";p1.fillRect(0,0,300,110);
+ p1.fillStyle="#c9a45c";p1.font="bold 18px monospace";
+ p1.fillText("hello",30,35);p1.fillText("world",120,65);p1.fillText("type",210,90);
 
-get("end").addEventListener("click", finishGame);
+ const p2=$("previewCar").getContext("2d");
+ p2.fillStyle="#26392d";p2.fillRect(0,0,300,110);
+ p2.fillStyle="#d1b66d";p2.fillRect(95,0,3,110);p2.fillRect(202,0,3,110);
+ p2.setLineDash([12,10]);p2.strokeStyle="#eee";p2.beginPath();
+ p2.moveTo(150,0);p2.lineTo(150,110);p2.stroke();p2.setLineDash([]);
+ p2.fillStyle="#bd5b50";p2.fillRect(125,20,25,38);
+ p2.fillStyle="#d2b45d";p2.fillRect(160,65,25,38);
 
-/* PLAY AGAIN */
+ const p3=$("previewBox").getContext("2d");
+ p3.fillStyle="#18251e";p3.fillRect(0,0,300,110);
+ p3.fillStyle="#c9a45c";p3.fillRect(35,20,230,5);p3.fillRect(35,75,230,5);
+ p3.fillStyle="#668c72";p3.fillRect(80,35,35,40);
+ p3.fillStyle="#ad6252";p3.fillRect(185,35,35,40);
 
-get("again").addEventListener("click", startGame);
+ const p4=$("previewTetris").getContext("2d");
+ p4.fillStyle="#101a15";p4.fillRect(0,0,300,110);
+ const blocks=[[30,25,"#65c5bd"],[55,25,"#65c5bd"],[80,25,"#65c5bd"],[80,50,"#65c5bd"],[130,50,"#d7b75e"],[155,50,"#d7b75e"],[130,75,"#d7b75e"],[155,75,"#d7b75e"],[205,25,"#a58acb"],[230,25,"#a58acb"],[230,50,"#a58acb"]];
+ blocks.forEach(b=>{p4.fillStyle=b[2];p4.fillRect(b[0],b[1],22,22)});
 
-/* MAIN MENU */
+ const p5=$("previewSnake").getContext("2d");
+ p5.fillStyle="#19291f";p5.fillRect(0,0,300,110);
+ p5.fillStyle="#6d9b65";
+ [[50,50],[72,50],[94,50],[116,50],[116,28]].forEach((v,i)=>p5.fillRect(v[0],v[1],19,19));
+ p5.fillStyle="#c96b54";p5.beginPath();p5.arc(175,40,9,0,Math.PI*2);p5.fill();
+}
+drawPreviews();
 
-get("menu").addEventListener("click", () => {
-  stop();
-  clearArena();
-  show("home");
+/* ------------------------------------------------
+   SAFETY: HANDLE UNEXPECTED SCRIPT ERRORS VISIBLY
+------------------------------------------------ */
+window.addEventListener("error",function(event){
+ console.error("TYPE arcade error:",event.message);
+ if(currentGame){
+  stopEngine();
+  say("A script error occurred. Please restart this game.");
+ }
 });
-
-/* INITIAL STATE */
-
-show("home");
-
 </script>
-
 </body>
 </html>
+
